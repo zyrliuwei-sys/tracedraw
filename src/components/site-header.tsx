@@ -23,7 +23,14 @@ export interface NavLink {
 /** Off-site URLs render as plain <a>; internal paths use the locale-aware Link. */
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 
-export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
+export function SiteHeader({
+  navLinks,
+  cta,
+}: {
+  navLinks?: NavLink[];
+  /** Override the primary right-hand CTA (defaults to "Get Started" → /settings). */
+  cta?: { href: string; label: string };
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { data: session } = useSession();
   const user = session?.user;
@@ -75,11 +82,20 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
               image={user.image}
             />
           ) : (
-            <Link href="/settings" className={cn(buttonVariants(), 'gap-1.5')}>
-              {m['common.nav.get_started']()}
-              <ArrowRight className="size-4" />
+            <Link
+              href="/sign-in"
+              className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+            >
+              {m['common.nav.sign_in']()}
             </Link>
           )}
+          <Link
+            href={cta?.href ?? '/settings'}
+            className={cn(buttonVariants(), 'gap-1.5')}
+          >
+            {cta?.label ?? m['common.nav.get_started']()}
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -134,13 +150,20 @@ export function SiteHeader({ navLinks }: { navLinks?: NavLink[] }) {
               />
             ) : (
               <Link
-                href="/settings"
-                className={cn(buttonVariants(), 'gap-1.5')}
+                href="/sign-in"
+                className="text-muted-foreground hover:text-foreground text-sm"
                 onClick={() => setMobileOpen(false)}
               >
-                {m['common.nav.get_started']()}
+                {m['common.nav.sign_in']()}
               </Link>
             )}
+            <Link
+              href={cta?.href ?? '/settings'}
+              className={cn(buttonVariants(), 'gap-1.5')}
+              onClick={() => setMobileOpen(false)}
+            >
+              {cta?.label ?? m['common.nav.get_started']()}
+            </Link>
           </div>
         </div>
       )}

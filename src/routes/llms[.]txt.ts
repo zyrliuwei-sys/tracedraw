@@ -3,11 +3,17 @@ import { createFileRoute } from '@tanstack/react-router';
 import { envConfigs } from '@/config';
 import { baseLocale } from '@/paraglide/runtime.js';
 import { getLocalPosts, mergePosts } from '@/content/posts';
+import { TOOLS } from '@/content/tools';
 
 const STATIC_PAGES: { path: string; title: string; description: string }[] = [
   { path: '', title: 'Home', description: 'Landing page' },
   { path: '/pricing', title: 'Pricing', description: 'Pricing plans' },
   { path: '/blog', title: 'Blog', description: 'Blog posts and articles' },
+  ...TOOLS.map((t) => ({
+    path: `/${t.slug}`,
+    title: t.name,
+    description: t.metaDescription,
+  })),
 ];
 
 export const Route = createFileRoute('/llms.txt')({

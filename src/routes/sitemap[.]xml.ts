@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { serverSiteOrigin } from '@/lib/site-origin';
 import { baseLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 import { getLocalPosts, mergePosts } from '@/content/posts';
+import { TOOL_PATHS } from '@/content/tools';
 
 const STATIC_PATHS = [
   '',
@@ -10,6 +11,7 @@ const STATIC_PATHS = [
   '/blog',
   '/privacy-policy',
   '/terms-of-service',
+  ...TOOL_PATHS,
 ];
 
 type Entry = {

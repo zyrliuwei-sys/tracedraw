@@ -8,11 +8,12 @@ import {
 } from '@/components/ui/accordion';
 
 const FAQ_KEYS = [
-  'stack',
-  'payment',
-  'database',
-  'customize',
-  'license',
+  'free',
+  'cdr',
+  'install',
+  'privacy',
+  'formats',
+  'vs_tracedraw',
 ] as const;
 
 export function FAQ() {

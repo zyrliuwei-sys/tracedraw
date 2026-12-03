@@ -3,12 +3,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Font families — loaded via @fontsource imports (Inter, Libre Baskerville)
-   and a Google Fonts <link> (Noto Serif SC) in src/routes/__root.tsx.
+/* Font families — loaded via @fontsource imports in src/routes/__root.tsx.
+   Brand: Archivo (display + body) + IBM Plex Mono (technical/coordinate accents).
    These variables were previously injected by next/font. */
 :root {
-  --font-sans: 'Inter Variable', 'Inter', sans-serif;
-  --font-serif-display: 'Libre Baskerville', serif;
+  --font-sans:
+    'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-serif-display:
+    'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
 @theme inline {
@@ -51,12 +55,13 @@
   --font-sans:
     var(--font-sans), -apple-system, 'system-ui', 'Segoe UI', Helvetica, Arial,
     sans-serif;
-  /* CJK serif glyphs use locally-installed fonts — a Chinese serif webfont
-     ships 300+ @font-face subsets (~100KB render-blocking CSS on every page)
-     and is not worth it for headings. */
+  --font-mono:
+    var(--font-mono), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* No serif in the brand system — serif utilities fall back to the grotesk
+     display face so nothing renders in an off-brand face. */
   --font-serif:
     var(--font-serif-display), ui-serif, Georgia, Cambria, 'Times New Roman',
-    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', Times, serif;
+    serif;
 }
 
 @layer base {

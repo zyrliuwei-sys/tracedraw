@@ -3,12 +3,12 @@ import { getRouteApi } from '@tanstack/react-router';
 
 import { openCookieSettings } from '@/lib/cookie-consent';
 import { m } from '@/paraglide/messages.js';
-import { FooterBadgeList } from '@/components/footer-badge-list';
 import {
   SiteFooter,
   type FooterColumn,
   type FooterSocial,
 } from '@/components/site-footer';
+import { TOOLS } from '@/content/tools';
 
 function GithubIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -18,30 +18,19 @@ function GithubIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-function XIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
-    </svg>
-  );
-}
-
 const rootRoute = getRouteApi('__root__');
 
 export function Footer() {
   const cookieConsentEnabled =
     !!rootRoute.useLoaderData()?.cookieConsentEnabled;
+
   const columns: FooterColumn[] = [
     {
-      title: m['landing.footer.feature'](),
-      links: [
-        {
-          label: m['landing.footer.settings'](),
-          href: '/settings',
-          external: true,
-        },
-        { label: m['landing.footer.admin'](), href: '/admin', external: true },
-      ],
+      title: m['landing.footer.tools'](),
+      links: TOOLS.map((tool) => ({
+        label: tool.name,
+        href: `/${tool.slug}`,
+      })),
     },
     {
       title: m['landing.footer.resources'](),
@@ -49,8 +38,12 @@ export function Footer() {
         { label: m['landing.footer.blog'](), href: '/blog' },
         {
           label: m['landing.footer.github'](),
-          href: 'https://github.com',
+          href: 'https://github.com/tracedraw/tracedraw',
           external: true,
+        },
+        {
+          label: m['landing.footer.pricing'](),
+          href: '/pricing',
         },
       ],
     },
@@ -72,8 +65,11 @@ export function Footer() {
   ];
 
   const socials: FooterSocial[] = [
-    { icon: GithubIcon, href: 'https://github.com', label: 'GitHub' },
-    { icon: XIcon, href: 'https://x.com', label: 'X' },
+    {
+      icon: GithubIcon,
+      href: 'https://github.com/tracedraw/tracedraw',
+      label: 'GitHub',
+    },
   ];
 
   return (
@@ -81,7 +77,21 @@ export function Footer() {
       tagline={m['landing.footer.tagline']()}
       columns={columns}
       socials={socials}
-      badges={<FooterBadgeList className="mt-10" />}
+      badges={
+        <p className="text-muted-foreground mt-10 border-t border-neutral-800 pt-6 text-xs leading-relaxed">
+          {m['landing.footer.open_source']()}{' '}
+          <a
+            href="https://github.com/tracedraw/tracedraw"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-300 underline underline-offset-4 hover:text-neutral-100"
+          >
+            TraceDraw
+          </a>
+          {' · '}
+          {m['landing.footer.license']()}
+        </p>
+      }
     />
   );
 }

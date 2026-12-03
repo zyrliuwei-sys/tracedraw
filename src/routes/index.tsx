@@ -10,14 +10,15 @@ import { Features } from '@/blocks/features';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { Hero } from '@/blocks/hero';
+import { HowItWorks } from '@/blocks/how-it-works';
 import { Pricing } from '@/blocks/pricing';
 import { SupportWidget } from '@/blocks/support-widget';
+import { Ticker } from '@/blocks/ticker';
+import { Tools } from '@/blocks/tools';
 import { getBlogPostsFn } from '@/content/posts/server';
 
 /**
- * Default landing page — demo content. Rewrite this file (and the blocks in
- * src/blocks/) for your project. The primitives in src/components/ stay.
- * See /quick-start or /clone-website to automate the rewrite.
+ * TraceDraw AI — online vector graphics editor & CDR tool suite.
  */
 function HomePage() {
   const { posts } = Route.useLoaderData();
@@ -27,7 +28,10 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
+        <Ticker />
+        <Tools />
         <Features />
+        <HowItWorks />
         <Pricing />
         <FAQ />
         <Blog posts={posts} />
