@@ -3,7 +3,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
 import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
-import { Blog } from '@/blocks/blog';
+// import { Blog } from '@/blocks/blog';
 import { CTA } from '@/blocks/cta';
 import { FAQ } from '@/blocks/faq';
 import { Features } from '@/blocks/features';
@@ -11,7 +11,7 @@ import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { Hero } from '@/blocks/hero';
 import { HowItWorks } from '@/blocks/how-it-works';
-import { Pricing } from '@/blocks/pricing';
+// import { Pricing } from '@/blocks/pricing';
 import { SeoIntro } from '@/blocks/seo-intro';
 import { SupportWidget } from '@/blocks/support-widget';
 import { Ticker } from '@/blocks/ticker';
@@ -58,9 +58,9 @@ function HomePage() {
         <Features />
         <HowItWorks />
         <SeoIntro />
-        <Pricing />
+        {/* <Pricing /> */}
         <FAQ />
-        <Blog posts={posts} />
+        {/* <Blog posts={posts} /> */}
         <CTA />
       </main>
       <Footer />
