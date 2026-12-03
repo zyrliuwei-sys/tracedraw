@@ -24,8 +24,32 @@ import { getBlogPostsFn } from '@/content/posts/server';
 function HomePage() {
   const { posts } = Route.useLoaderData();
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${envConfigs.app_url}/#org`,
+        name: envConfigs.app_name,
+        url: envConfigs.app_url,
+        logo: `${envConfigs.app_url}/logo.svg`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${envConfigs.app_url}/#website`,
+        url: envConfigs.app_url,
+        name: envConfigs.app_name,
+        publisher: { '@id': `${envConfigs.app_url}/#org` },
+      },
+    ],
+  };
+
   return (
     <div className="bg-background text-foreground flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Header />
       <main>
         <Hero />
@@ -55,16 +79,31 @@ export const Route = createFileRoute('/')({
     const locale = loaderData?.locale ?? 'en';
     const urlFor = (loc: string) =>
       localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
+    const canonical = urlFor(locale);
+    const title = m['common.metadata.title']({}, { locale: locale as any });
+    const description = m['landing.meta.description'](
+      {},
+      { locale: locale as any }
+    );
+    const ogImage = `${envConfigs.app_url}/logo.svg`;
     return {
       meta: [
-        { title: m['common.metadata.title']({}, { locale: locale as any }) },
-        {
-          name: 'description',
-          content: m['landing.hero.subheadline']({}, { locale: locale as any }),
-        },
+        { title },
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:url', content: canonical },
+        { property: 'og:site_name', content: envConfigs.app_name },
+        { property: 'og:image', content: ogImage },
+        { property: 'og:locale', content: locale },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: title },
+        { name: 'twitter:description', content: description },
+        { name: 'twitter:image', content: ogImage },
       ],
       links: [
-        { rel: 'canonical', href: urlFor(locale) },
+        { rel: 'canonical', href: canonical },
         ...locales.map((loc) => ({
           rel: 'alternate',
           hrefLang: loc,

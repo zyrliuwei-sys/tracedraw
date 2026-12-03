@@ -23,7 +23,7 @@ export function SeoIntro() {
               {m['landing.seo.title']()}
             </h2>
             <div className="text-muted-foreground mt-6 space-y-4 text-[15px] leading-7">
-              {[1, 2, 3, 4].map((n) => (
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                 <p key={n}>{tDynamic(`landing.seo.p${n}`)}</p>
               ))}
             </div>
