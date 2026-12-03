@@ -1,0 +1,28 @@
+// Cloudflare Workers deploy config — working copy (gitignored).
+// Real D1 database_id and production URL. See wrangler.example.jsonc for docs.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tracedraw-ai",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    { "pattern": "tracedraw.net", "custom_domain": true },
+    { "pattern": "www.tracedraw.net", "custom_domain": true }
+  ],
+  "vars": {
+    "DATABASE_PROVIDER": "d1",
+    "VITE_APP_URL": "https://tracedraw.net",
+    "VITE_APP_NAME": "TraceDraw AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tracedraw-ai",
+      "database_id": "e7157cbb-f6b0-493f-83ad-e1ab17d99520",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

@@ -17,10 +17,9 @@
 src/routeTree.gen.ts
 src/paraglide/
 
-# cloudflare — wrangler.jsonc is your working copy (real D1 id, URLs);
-# the committed template is wrangler.example.jsonc
+# cloudflare — wrangler.jsonc holds the real D1 id + production routes; commit
+# it so CI can deploy (wrangler.example.jsonc is the documented template).
 /.wrangler/
-wrangler.jsonc
 
 # claude code local state
 .claude/scheduled_tasks.lock
@@ -59,7 +58,6 @@ yarn-error.log*
 
 # database
 /data/
-/drizzle/
 src/config/db/schema.ts
 
 # npm (project uses pnpm)
