@@ -18,20 +18,20 @@ const FAQ_KEYS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="px-4 py-24 sm:py-32">
+    <section id="faq" className="px-4 py-24 sm:py-28">
       <div className="mx-auto max-w-3xl">
-        <div className="mb-16 text-center">
-          <h2 className="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
+        <div className="mb-14">
+          <h2 className="text-foreground text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
             {m['landing.faq.title']()}
           </h2>
-          <p className="text-muted-foreground mt-5">
+          <p className="text-muted-foreground mt-5 text-lg">
             {m['landing.faq.description']()}
           </p>
         </div>
-        <Accordion className="w-full">
+        <Accordion className="border-border w-full border-t">
           {FAQ_KEYS.map((key) => (
             <AccordionItem key={key} value={key}>
-              <AccordionTrigger className="cursor-pointer py-6 text-left text-base font-medium hover:no-underline">
+              <AccordionTrigger className="cursor-pointer py-6 text-left text-base font-semibold hover:no-underline">
                 {tDynamic(`landing.faq.${key}.question`)}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">

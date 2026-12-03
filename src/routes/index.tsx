@@ -12,6 +12,7 @@ import { Header } from '@/blocks/header';
 import { Hero } from '@/blocks/hero';
 import { HowItWorks } from '@/blocks/how-it-works';
 import { Pricing } from '@/blocks/pricing';
+import { SeoIntro } from '@/blocks/seo-intro';
 import { SupportWidget } from '@/blocks/support-widget';
 import { Ticker } from '@/blocks/ticker';
 import { Tools } from '@/blocks/tools';
@@ -32,6 +33,7 @@ function HomePage() {
         <Tools />
         <Features />
         <HowItWorks />
+        <SeoIntro />
         <Pricing />
         <FAQ />
         <Blog posts={posts} />
@@ -55,6 +57,7 @@ export const Route = createFileRoute('/')({
       localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
     return {
       meta: [
+        { title: m['common.metadata.title']({}, { locale: locale as any }) },
         {
           name: 'description',
           content: m['landing.hero.subheadline']({}, { locale: locale as any }),

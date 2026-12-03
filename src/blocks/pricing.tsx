@@ -6,62 +6,53 @@ import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 import { buttonVariants } from '@/components/ui/button';
 
-type Plan = {
-  key: string;
-  featured?: boolean;
-};
-
-const PLANS: Plan[] = [
-  { key: 'free' },
+const PLANS = [
+  { key: 'free', featured: false },
   { key: 'pro', featured: true },
-  { key: 'credits' },
-];
+  { key: 'credits', featured: false },
+] as const;
 
 export function Pricing() {
   return (
     <section
       id="pricing"
-      className="border-border/70 border-t px-4 py-24 sm:py-32"
+      className="border-border/70 border-t px-4 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
-          <p className="text-muted-foreground mb-4 text-xs tracking-[0.2em] uppercase">
-            {m['landing.pricing.eyebrow']()}
-          </p>
-          <h2 className="text-foreground font-serif text-4xl font-normal tracking-tight text-balance sm:text-5xl">
+        <div className="mb-14 max-w-2xl">
+          <h2 className="text-foreground text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
             {m['landing.pricing.title']()}
           </h2>
-          <p className="text-muted-foreground mx-auto mt-5 max-w-xl text-lg">
+          <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
             {m['landing.pricing.description']()}
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 lg:grid-cols-3">
           {PLANS.map(({ key, featured }) => (
             <div
               key={key}
               className={cn(
-                'border-border relative flex flex-col rounded-2xl border p-8',
-                featured
-                  ? 'ring-foreground/10 bg-card shadow-lg ring-1 shadow-violet-600/5'
-                  : 'bg-background'
+                'border-border relative flex flex-col rounded-xl border p-8',
+                featured ? 'bg-card ring-primary/40 ring-1' : 'bg-background'
               )}
             >
               {featured && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 px-3 py-1 text-xs font-medium text-white">
+                <span className="text-primary-foreground bg-primary absolute -top-3 left-8 rounded-md px-2.5 py-0.5 font-mono text-xs">
                   {m['landing.pricing.popular']()}
                 </span>
               )}
 
-              <h3 className="text-foreground text-lg font-medium">
+              <h3 className="text-foreground text-lg font-semibold">
                 {tPlan(`${key}.name`)}
               </h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="text-foreground font-serif text-5xl tracking-tight">
+
+              <div className="mt-5 flex items-baseline gap-1">
+                <span className="text-foreground text-5xl font-semibold tracking-[-0.03em]">
                   {tPlan(`${key}.price`)}
                 </span>
                 {tPlan(`${key}.interval`) && (
-                  <span className="text-muted-foreground text-sm">
+                  <span className="text-muted-foreground font-mono text-sm">
                     {tPlan(`${key}.interval`)}
                   </span>
                 )}
@@ -70,13 +61,13 @@ export function Pricing() {
                 {tPlan(`${key}.description`)}
               </p>
 
-              <ul className="mt-8 space-y-3">
+              <ul className="border-border mt-8 space-y-3 border-t pt-6">
                 {[1, 2, 3, 4].map((n) => {
                   const label = tPlan(`${key}.feature_${n}`);
                   if (!label) return null;
                   return (
                     <li key={n} className="flex items-center gap-2.5 text-sm">
-                      <Check className="text-muted-foreground size-4 shrink-0" />
+                      <Check className="text-primary size-4 shrink-0" />
                       <span className="text-foreground/90">{label}</span>
                     </li>
                   );
@@ -84,10 +75,10 @@ export function Pricing() {
               </ul>
 
               <Link
-                href={featured ? '/vector-editor' : '/vector-editor'}
+                href="/vector-editor"
                 className={cn(
                   buttonVariants({ variant: featured ? 'default' : 'outline' }),
-                  'mt-8 h-10 w-full gap-2 rounded-full text-sm font-medium'
+                  'mt-8 h-10 w-full gap-2 rounded-lg text-sm font-medium'
                 )}
               >
                 {tPlan(`${key}.cta`)}
@@ -97,7 +88,7 @@ export function Pricing() {
           ))}
         </div>
 
-        <p className="text-muted-foreground mt-8 text-center text-sm">
+        <p className="text-muted-foreground mt-8 text-center font-mono text-xs">
           {m['landing.pricing.note']()}
         </p>
       </div>

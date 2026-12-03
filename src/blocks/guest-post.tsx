@@ -19,7 +19,7 @@ export function GuestPostLanding() {
     <section className="px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <h1 className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-semibold tracking-[-0.02em] sm:text-5xl">
             {m['guest_posts.landing.title']()}
           </h1>
           <p className="text-muted-foreground mx-auto mt-5 max-w-2xl">

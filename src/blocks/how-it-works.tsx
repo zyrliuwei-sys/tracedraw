@@ -5,30 +5,30 @@ const STEPS = [1, 2, 3];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="px-4 py-24 sm:py-32">
+    <section id="how" className="px-4 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 text-center">
-          <p className="text-muted-foreground mb-4 text-xs tracking-[0.2em] uppercase">
-            {m['landing.how.eyebrow']()}
-          </p>
-          <h2 className="text-foreground font-serif text-4xl font-normal tracking-tight text-balance sm:text-5xl">
+        <div className="mb-14 max-w-2xl">
+          <h2 className="text-foreground text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
             {m['landing.how.title']()}
           </h2>
-          <p className="text-muted-foreground mx-auto mt-5 max-w-xl text-lg">
+          <p className="text-muted-foreground mt-5 text-lg leading-relaxed">
             {m['landing.how.description']()}
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {STEPS.map((step) => (
             <div
               key={step}
-              className="border-border relative flex flex-col gap-4 rounded-2xl border border-dashed p-8"
+              className="border-border bg-card relative flex flex-col gap-4 rounded-xl border p-7"
             >
-              <span className="inline-flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-lg font-semibold text-white">
-                {step}
+              <span className="text-primary font-mono text-sm font-medium">
+                {`0${step}`}
               </span>
-              <h3 className="text-foreground text-lg font-medium">
+              <span className="text-foreground/15 font-mono text-5xl leading-none">
+                {String(step).padStart(2, '0')}
+              </span>
+              <h3 className="text-foreground text-lg font-semibold">
                 {tDynamic(`landing.how.step_${step}.title`)}
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">

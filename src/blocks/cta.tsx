@@ -9,28 +9,44 @@ export function CTA() {
   return (
     <section className="px-4 pb-24 sm:pb-28">
       <div className="mx-auto max-w-6xl">
-        <div className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-600 to-indigo-600 px-6 py-14 text-center text-white sm:px-10 sm:py-20">
+        <div className="bg-primary relative overflow-hidden rounded-2xl px-6 py-16 text-center sm:px-10 sm:py-20">
+          {/* Node crosshair markers — the drafting signature */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-30"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 40%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15), transparent 40%)',
-            }}
-          />
+            className="text-primary-foreground/25 pointer-events-none absolute inset-0"
+          >
+            <svg className="absolute top-6 left-8 size-8" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" />
+              <path
+                d="M16 0v10M16 22v10M0 16h10M22 16h10"
+                stroke="currentColor"
+              />
+            </svg>
+            <svg
+              className="absolute right-8 bottom-6 size-8"
+              viewBox="0 0 32 32"
+            >
+              <circle cx="16" cy="16" r="4" fill="none" stroke="currentColor" />
+              <path
+                d="M16 0v10M16 22v10M0 16h10M22 16h10"
+                stroke="currentColor"
+              />
+            </svg>
+          </div>
+
           <div className="relative">
-            <h2 className="mx-auto max-w-3xl font-serif text-4xl leading-[1.1] font-medium tracking-tight text-balance sm:text-5xl">
+            <h2 className="text-primary-foreground mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
               {m['landing.cta.headline']()}
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="text-primary-foreground/85 mx-auto mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">
               {m['landing.cta.subheadline']()}
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-9 flex justify-center">
               <Link
                 href="/vector-editor"
                 className={cn(
                   buttonVariants({ size: 'lg', variant: 'secondary' }),
-                  'text-foreground h-12 gap-2 rounded-full bg-white px-8 hover:bg-white/90'
+                  'bg-background text-foreground hover:bg-background/90 h-12 gap-2 rounded-lg px-8'
                 )}
               >
                 {m['landing.cta.button']()}

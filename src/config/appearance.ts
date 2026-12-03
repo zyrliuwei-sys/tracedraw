@@ -28,7 +28,11 @@ export const THEMES = [
 
 export const FONTS = [
   // Matches :root --font-sans in globals.css.
-  { id: 'inter', stack: "'Inter Variable', 'Inter', sans-serif" },
+  {
+    id: 'archivo',
+    stack:
+      "'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif",
+  },
   {
     id: 'system',
     stack:
@@ -102,7 +106,7 @@ export type AppearanceKey = keyof Appearance;
 
 export const DEFAULT_APPEARANCE: Appearance = {
   theme: 'classic',
-  font: 'inter',
+  font: 'archivo',
   fontSize: 'md',
   sidebarVariant: 'inset',
   sidebarCollapsible: 'offcanvas',

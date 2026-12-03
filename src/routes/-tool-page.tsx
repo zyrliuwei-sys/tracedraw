@@ -16,12 +16,10 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { buttonVariants } from '@/components/ui/button';
+import { TOOL_SEO } from '@/content/tool-seo';
 import { TOOLS, type Tool } from '@/content/tools';
 
-const HOME: { label: string; href: string } = {
-  label: 'Home',
-  href: '/',
-};
+const HOME = { label: 'Home', href: '/' };
 
 function JsonLd({ data }: { data: object }) {
   return (
@@ -36,6 +34,7 @@ function ToolPage({ tool }: { tool: Tool }) {
   const related = tool.related
     .map((slug) => TOOLS.find((t) => t.slug === slug))
     .filter((t): t is Tool => !!t);
+  const seo = TOOL_SEO[tool.slug] ?? [];
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -79,7 +78,7 @@ function ToolPage({ tool }: { tool: Tool }) {
           aria-label="Breadcrumb"
           className="mx-auto max-w-6xl px-4 pt-6 sm:px-6"
         >
-          <ol className="text-muted-foreground flex items-center gap-2 text-sm">
+          <ol className="text-muted-foreground flex items-center gap-2 font-mono text-xs">
             <li>
               <Link
                 href={HOME.href}
@@ -90,7 +89,7 @@ function ToolPage({ tool }: { tool: Tool }) {
             </li>
             <li aria-hidden="true">/</li>
             <li className="text-foreground/80" aria-current="page">
-              {tool.name}
+              {tool.slug}
             </li>
           </ol>
         </nav>
@@ -98,28 +97,28 @@ function ToolPage({ tool }: { tool: Tool }) {
         {/* Hero */}
         <section className="px-4 pt-10 pb-12 sm:px-6 sm:pt-14">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="bg-muted text-muted-foreground border-border mb-5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide uppercase">
+            <span className="text-muted-foreground border-border mb-5 inline-flex items-center gap-2 rounded-md border px-3 py-1 font-mono text-xs tracking-wide uppercase">
               {tool.category}
             </span>
-            <h1 className="text-foreground font-serif text-4xl leading-[1.1] font-normal tracking-tight text-balance sm:text-5xl">
+            <h1 className="text-foreground text-4xl leading-[1.05] font-semibold tracking-[-0.02em] text-balance sm:text-5xl">
               {tool.h1}
             </h1>
             <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-lg leading-relaxed">
               {tool.intro}
             </p>
-            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#editor"
                 className={cn(
                   buttonVariants({ size: 'lg' }),
-                  'h-12 gap-2 rounded-full px-8'
+                  'h-12 gap-2 rounded-lg px-8'
                 )}
               >
                 {m['editor.frame.launch']()}
                 <ArrowRight className="size-4" />
               </a>
             </div>
-            <p className="text-muted-foreground mt-5 flex items-center justify-center gap-2 text-sm">
+            <p className="text-muted-foreground mt-6 flex items-center justify-center gap-2 text-sm">
               <ShieldCheck className="size-4 text-emerald-500" />
               {m['tools.page.privacy']()}
             </p>
@@ -134,39 +133,77 @@ function ToolPage({ tool }: { tool: Tool }) {
           <TraceEditor title={`${tool.name} — ${envConfigs.app_name}`} />
         </section>
 
-        {/* How to use */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-          <h2 className="text-foreground font-serif text-3xl font-normal tracking-tight sm:text-4xl">
-            {m['tools.page.how_title']()}
-          </h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
-            {tool.steps.map((step, i) => (
-              <li
+        {/* Long-form SEO article */}
+        {seo.length > 0 && (
+          <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-24">
+            {seo.map((block, i) => (
+              <div
                 key={i}
-                className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-6"
+                className="border-border border-t py-10 first:border-t-0 first:pt-0"
               >
-                <span className="inline-flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 text-sm font-semibold text-white">
-                  {i + 1}
-                </span>
-                <h3 className="text-foreground font-medium">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {step.description}
-                </p>
-              </li>
+                <h2 className="text-foreground text-2xl font-semibold tracking-[-0.01em] sm:text-3xl">
+                  {block.heading}
+                </h2>
+                {'paragraphs' in block ? (
+                  <div className="text-muted-foreground mt-4 space-y-4 text-[15px] leading-7">
+                    {block.paragraphs.map((p, j) => (
+                      <p key={j}>{p}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="text-muted-foreground mt-4 space-y-3 text-[15px] leading-7">
+                    {block.bullets.map((b, j) => (
+                      <li key={j} className="flex gap-3">
+                        <span className="text-primary mt-2 font-mono text-xs">
+                          +
+                        </span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             ))}
-          </ol>
+          </section>
+        )}
+
+        {/* How to use */}
+        <section className="border-border/70 border-t px-4 py-20 sm:px-6 sm:py-24">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="text-foreground text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+              {m['tools.page.how_title']()}
+            </h2>
+            <ol className="mt-10 grid gap-6 md:grid-cols-3">
+              {tool.steps.map((step, i) => (
+                <li
+                  key={i}
+                  className="border-border bg-card flex flex-col gap-3 rounded-xl border p-6"
+                >
+                  <span className="text-primary font-mono text-sm font-medium">
+                    {`0${i + 1}`}
+                  </span>
+                  <h3 className="text-foreground text-lg font-semibold">
+                    {step.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* FAQ */}
         <section className="border-border/70 border-t px-4 py-20 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-3xl">
-            <h2 className="text-foreground font-serif text-3xl font-normal tracking-tight sm:text-4xl">
+            <h2 className="text-foreground text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {m['tools.page.faq_title']()}
             </h2>
-            <Accordion className="mt-8 w-full">
+            <Accordion className="border-border mt-8 w-full border-t">
               {tool.faq.map((f, i) => (
                 <AccordionItem key={i} value={`q${i}`}>
-                  <AccordionTrigger className="cursor-pointer py-5 text-left text-base font-medium hover:no-underline">
+                  <AccordionTrigger className="cursor-pointer py-5 text-left text-base font-semibold hover:no-underline">
                     {f.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
@@ -181,7 +218,7 @@ function ToolPage({ tool }: { tool: Tool }) {
         {/* Related tools */}
         <section className="px-4 pb-24 sm:px-6">
           <div className="mx-auto max-w-6xl">
-            <h2 className="text-foreground font-serif text-3xl font-normal tracking-tight sm:text-4xl">
+            <h2 className="text-foreground text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {m['tools.page.related_title']()}
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -189,7 +226,7 @@ function ToolPage({ tool }: { tool: Tool }) {
                 <Link
                   key={t.slug}
                   href={`/${t.slug}`}
-                  className="group border-border bg-card hover:border-foreground/25 flex items-center justify-between gap-3 rounded-xl border p-4 transition-all hover:-translate-y-0.5"
+                  className="group border-border bg-card hover:border-primary/40 flex items-center justify-between gap-3 rounded-lg border p-4 transition-colors"
                 >
                   <span className="text-foreground font-medium">{t.name}</span>
                   <ArrowRight className="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5" />
@@ -208,7 +245,7 @@ function ToolPage({ tool }: { tool: Tool }) {
 /**
  * Shared route options for the six tool pages. Each route file passes its
  * Tool config; this factory wires the SEO head, breadcrumb + FAQ structured
- * data, and the live embedded editor.
+ * data, the live embedded editor, and the long-form SEO article.
  */
 export function toolPageRouteOptions(tool: Tool) {
   const canonicalPath = `/${tool.slug}`;
