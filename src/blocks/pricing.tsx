@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 import { tDynamic } from '@/core/i18n/dynamic';
 import { Link } from '@/core/i18n/navigation';
@@ -74,16 +74,17 @@ export function Pricing() {
                 })}
               </ul>
 
-              <Link
-                href="/vector-editor"
-                className={cn(
-                  buttonVariants({ variant: featured ? 'default' : 'outline' }),
-                  'mt-8 h-10 w-full gap-2 rounded-lg text-sm font-medium'
-                )}
-              >
-                {tPlan(`${key}.cta`)}
-                {featured && <ArrowRight className="size-4" />}
-              </Link>
+              {key === 'free' && (
+                <Link
+                  href="/vector-editor"
+                  className={cn(
+                    buttonVariants({ variant: 'outline' }),
+                    'mt-8 h-10 w-full gap-2 rounded-lg text-sm font-medium'
+                  )}
+                >
+                  {m['landing.pricing.free.cta']()}
+                </Link>
+              )}
             </div>
           ))}
         </div>

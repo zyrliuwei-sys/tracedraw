@@ -12,6 +12,7 @@ import {
 import { createServerFn } from '@tanstack/react-start';
 import { ThemeProvider } from 'next-themes';
 
+import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import {
   APPEARANCE_CONFIG_KEYS,
@@ -28,7 +29,8 @@ import {
 } from '@/config/appearance';
 import { parseCookieConsent } from '@/lib/cookie-consent';
 import { getQueryClient } from '@/lib/query-client';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
+import { m } from '@/paraglide/messages.js';
+import { getLocale } from '@/paraglide/runtime.js';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useCookieConsent } from '@/hooks/use-cookie-consent';
 import { CookieConsent } from '@/blocks/cookie-consent';
@@ -40,6 +42,7 @@ import { CustomerService } from '@/components/customer-service';
 import { GoogleOneTap } from '@/components/google-one-tap';
 import { SandboxPreviewBridge } from '@/components/sandbox-preview-bridge';
 import { Toaster } from '@/components/ui/sonner';
+import { TOOLS } from '@/content/tools';
 
 import '@fontsource-variable/archivo';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -125,30 +128,24 @@ const getAnalyticsConfigs = createServerFn().handler(async () => {
 export const Route = createRootRoute({
   loader: () => getAnalyticsConfigs(),
   head: () => {
-    // head() runs on the SSR server AND again on the client during hydration.
-    // On the client, app_url falls back to the localhost dev default when
-    // VITE_APP_URL wasn't inlined into the client bundle at build — which would
-    // emit a second, localhost set of hreflang links. Prefer the live origin
-    // on the client so it always matches; the server uses the configured URL.
-    const appUrl =
-      (typeof window !== 'undefined' && window.location?.origin) ||
-      envConfigs.app_url ||
-      '';
+    const shareImage = new URL('/social-preview.png', envConfigs.app_url).href;
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { title: envConfigs.app_name },
         { name: 'description', content: envConfigs.app_description },
+        { property: 'og:image', content: shareImage },
+        { property: 'og:image:type', content: 'image/png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: envConfigs.app_name },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: shareImage },
       ],
       links: [
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
         { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: localizeUrl(`${appUrl}/`, { locale: loc }).href,
-        })),
       ],
     };
   },
@@ -238,13 +235,23 @@ function RootDocument({ children }: { children: ReactNode }) {
 
 function NotFound() {
   return (
-    <div className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center gap-4">
+    <main className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
+      <meta name="robots" content="noindex" />
       <h1 className="text-6xl font-bold">404</h1>
-      <p className="text-muted-foreground">Page not found</p>
-      <a href="/" className="text-sm underline underline-offset-4">
-        Back to home
-      </a>
-    </div>
+      <p className="text-muted-foreground">{m['common.not_found.message']()}</p>
+      <nav aria-label={m['common.not_found.links']()}>
+        <ul className="flex max-w-lg flex-wrap justify-center gap-x-5 gap-y-3 text-sm underline underline-offset-4">
+          <li>
+            <Link href="/">{m['common.not_found.back_home']()}</Link>
+          </li>
+          {TOOLS.map((tool) => (
+            <li key={tool.slug}>
+              <Link href={`/${tool.slug}`}>{tool.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </main>
   );
 }
 

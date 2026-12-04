@@ -103,6 +103,12 @@ async function handleRequest(req: Request): Promise<Response> {
   const response = withMutableHeaders(
     await paraglideMiddleware(req, () => handler.fetch(req))
   );
+  if (
+    response.status === 404 &&
+    response.headers.get('content-type')?.startsWith('text/html')
+  ) {
+    response.headers.set('X-Robots-Tag', 'noindex');
+  }
   // First-touch attribution: remember UTM params for 30 days so sign-up can
   // stamp them onto the user row. Never overwrite an existing cookie.
   const params = new URL(req.url).searchParams;

@@ -1,21 +1,12 @@
-'use client';
-
 import { useState } from 'react';
 import { ArrowUpRight, Loader2 } from 'lucide-react';
 
+import { Link } from '@/core/i18n/navigation';
+import { envConfigs } from '@/config';
 import { cn } from '@/lib/utils';
 import { m } from '@/paraglide/messages.js';
 
-/**
- * The open-source TraceDraw editor, compiled to WebAssembly, runs entirely in
- * the browser. We embed the official hosted build; the editor (and any file it
- * opens) never leaves the user's device — nothing is uploaded to our servers.
- *
- * The iframe loads immediately so the editor is usable as soon as the page is
- * open. To self-host (fully offline, on your own domain), build the upstream
- * `web/` target and point TRACE_EDITOR_URL at your own static copy.
- */
-export const TRACE_EDITOR_URL = 'https://tracedraw.github.io/tracedraw/';
+export const TRACE_EDITOR_URL = '/editor-workspace';
 
 /**
  * A framed embed of the TraceDraw editor, loaded immediately and usable in
@@ -33,6 +24,8 @@ export function TraceEditor({
   height?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
+  const editorTitle =
+    title ?? m['editor.frame.title']({ appName: envConfigs.app_name });
 
   return (
     <div
@@ -49,11 +42,9 @@ export function TraceEditor({
           <span className="size-3 rounded-full bg-[#28c840]" />
         </div>
         <div className="bg-background text-muted-foreground mx-auto flex min-w-0 items-center gap-2 rounded-md px-3 py-1 text-xs">
-          <span className="text-foreground/60 truncate">
-            {title ?? m['editor.frame.title']()}
-          </span>
+          <span className="text-foreground/60 truncate">{editorTitle}</span>
         </div>
-        <a
+        <Link
           href={TRACE_EDITOR_URL}
           target="_blank"
           rel="noopener noreferrer"
@@ -61,7 +52,7 @@ export function TraceEditor({
         >
           {m['editor.frame.open_new']()}
           <ArrowUpRight className="size-3.5" />
-        </a>
+        </Link>
       </div>
 
       {/* Body — the editor loads immediately and is usable in place */}
@@ -76,7 +67,7 @@ export function TraceEditor({
         )}
         <iframe
           src={TRACE_EDITOR_URL}
-          title={title ?? m['editor.frame.title']()}
+          title={editorTitle}
           className="relative z-10 size-full border-0"
           allow="clipboard-read; clipboard-write; fullscreen"
           onLoad={() => setLoaded(true)}

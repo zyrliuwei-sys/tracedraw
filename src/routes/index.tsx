@@ -2,8 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
-// import { Blog } from '@/blocks/blog';
+import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
 import { CTA } from '@/blocks/cta';
 import { FAQ } from '@/blocks/faq';
 import { Features } from '@/blocks/features';
@@ -11,19 +10,15 @@ import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { Hero } from '@/blocks/hero';
 import { HowItWorks } from '@/blocks/how-it-works';
-// import { Pricing } from '@/blocks/pricing';
 import { SeoIntro } from '@/blocks/seo-intro';
 import { SupportWidget } from '@/blocks/support-widget';
 import { Ticker } from '@/blocks/ticker';
 import { Tools } from '@/blocks/tools';
-import { getBlogPostsFn } from '@/content/posts/server';
 
 /**
  * TraceDraw AI — online vector graphics editor & CDR tool suite.
  */
 function HomePage() {
-  const { posts } = Route.useLoaderData();
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -58,9 +53,7 @@ function HomePage() {
         <Features />
         <HowItWorks />
         <SeoIntro />
-        {/* <Pricing /> */}
         <FAQ />
-        {/* <Blog posts={posts} /> */}
         <CTA />
       </main>
       <Footer />
@@ -70,22 +63,12 @@ function HomePage() {
 }
 
 export const Route = createFileRoute('/')({
-  loader: async () => {
-    const locale = getLocale();
-    const posts = await getBlogPostsFn({ data: { locale, limit: 3 } });
-    return { locale, posts };
-  },
+  loader: () => ({ locale: getLocale() }),
   head: ({ loaderData }) => {
     const locale = loaderData?.locale ?? 'en';
-    const urlFor = (loc: string) =>
-      localizeUrl(`${envConfigs.app_url}/`, { locale: loc as any }).href;
-    const canonical = urlFor(locale);
-    const title = m['common.metadata.title']({}, { locale: locale as any });
-    const description = m['landing.meta.description'](
-      {},
-      { locale: locale as any }
-    );
-    const ogImage = `${envConfigs.app_url}/logo.svg`;
+    const canonical = localizeUrl(`${envConfigs.app_url}/`, { locale }).href;
+    const title = m['common.metadata.title']({}, { locale });
+    const description = m['landing.meta.description']({}, { locale });
     return {
       meta: [
         { title },
@@ -95,22 +78,11 @@ export const Route = createFileRoute('/')({
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: canonical },
         { property: 'og:site_name', content: envConfigs.app_name },
-        { property: 'og:image', content: ogImage },
         { property: 'og:locale', content: locale },
-        { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
-        { name: 'twitter:image', content: ogImage },
       ],
-      links: [
-        { rel: 'canonical', href: canonical },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: urlFor(loc),
-        })),
-        { rel: 'alternate', hrefLang: 'x-default', href: urlFor('en') },
-      ],
+      links: [{ rel: 'canonical', href: canonical }],
     };
   },
   component: HomePage,

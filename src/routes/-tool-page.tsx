@@ -8,13 +8,8 @@ import { m } from '@/paraglide/messages.js';
 import { getLocale, localizeUrl } from '@/paraglide/runtime.js';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
+import { ToolLinks } from '@/components/tool-links';
 import { TraceEditor } from '@/components/trace-editor';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
 import { buttonVariants } from '@/components/ui/button';
 import { TOOL_SEO } from '@/content/tool-seo';
 import { TOOLS, type Tool } from '@/content/tools';
@@ -31,9 +26,13 @@ function JsonLd({ data }: { data: object }) {
 }
 
 function ToolPage({ tool }: { tool: Tool }) {
-  const related = tool.related
-    .map((slug) => TOOLS.find((t) => t.slug === slug))
-    .filter((t): t is Tool => !!t);
+  const related = [
+    ...TOOLS.filter(({ slug }) => slug !== tool.slug).map(({ name, slug }) => ({
+      label: name,
+      href: `/${slug}`,
+    })),
+    HOME,
+  ];
   const seo = TOOL_SEO[tool.slug] ?? [];
 
   const structuredData = {
@@ -104,7 +103,7 @@ function ToolPage({ tool }: { tool: Tool }) {
               {tool.h1}
             </h1>
             <p className="text-muted-foreground mx-auto mt-5 max-w-2xl text-lg leading-relaxed">
-              {tool.intro}
+              <ToolLinks text={tool.intro} />
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
@@ -130,6 +129,9 @@ function ToolPage({ tool }: { tool: Tool }) {
           id="editor"
           className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
         >
+          <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+            {m['editor.frame.intro']()}
+          </p>
           <TraceEditor title={`${tool.name} — ${envConfigs.app_name}`} />
         </section>
 
@@ -147,7 +149,9 @@ function ToolPage({ tool }: { tool: Tool }) {
                 {'paragraphs' in block ? (
                   <div className="text-muted-foreground mt-4 space-y-4 text-[15px] leading-7">
                     {block.paragraphs.map((p, j) => (
-                      <p key={j}>{p}</p>
+                      <p key={j}>
+                        <ToolLinks text={p} />
+                      </p>
                     ))}
                   </div>
                 ) : (
@@ -157,7 +161,9 @@ function ToolPage({ tool }: { tool: Tool }) {
                         <span className="text-primary mt-2 font-mono text-xs">
                           +
                         </span>
-                        <span>{b}</span>
+                        <span>
+                          <ToolLinks text={b} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -186,7 +192,7 @@ function ToolPage({ tool }: { tool: Tool }) {
                     {step.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    {step.description}
+                    <ToolLinks text={step.description} />
                   </p>
                 </li>
               ))}
@@ -200,18 +206,16 @@ function ToolPage({ tool }: { tool: Tool }) {
             <h2 className="text-foreground text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {m['tools.page.faq_title']()}
             </h2>
-            <Accordion className="border-border mt-8 w-full border-t">
-              {tool.faq.map((f, i) => (
-                <AccordionItem key={i} value={`q${i}`}>
-                  <AccordionTrigger className="cursor-pointer py-5 text-left text-base font-semibold hover:no-underline">
-                    {f.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-5 leading-relaxed">
-                    {f.answer}
-                  </AccordionContent>
-                </AccordionItem>
+            <dl className="divide-border border-border mt-8 divide-y border-y">
+              {tool.faq.map(({ question, answer }) => (
+                <div key={question} className="py-5">
+                  <dt className="text-base font-semibold">{question}</dt>
+                  <dd className="text-muted-foreground mt-2 leading-relaxed">
+                    <ToolLinks text={answer} />
+                  </dd>
+                </div>
               ))}
-            </Accordion>
+            </dl>
           </div>
         </section>
 
@@ -221,14 +225,14 @@ function ToolPage({ tool }: { tool: Tool }) {
             <h2 className="text-foreground text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
               {m['tools.page.related_title']()}
             </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((t) => (
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map(({ href, label }) => (
                 <Link
-                  key={t.slug}
-                  href={`/${t.slug}`}
+                  key={href}
+                  href={href}
                   className="group border-border bg-card hover:border-primary/40 flex items-center justify-between gap-3 rounded-lg border p-4 transition-colors"
                 >
-                  <span className="text-foreground font-medium">{t.name}</span>
+                  <span className="text-foreground font-medium">{label}</span>
                   <ArrowRight className="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
@@ -260,7 +264,6 @@ export function toolPageRouteOptions(tool: Tool) {
         meta: [
           { title: tool.metaTitle },
           { name: 'description', content: tool.metaDescription },
-          { name: 'keywords', content: tool.keywords },
           { property: 'og:title', content: tool.metaTitle },
           { property: 'og:description', content: tool.metaDescription },
           { property: 'og:type', content: 'website' },

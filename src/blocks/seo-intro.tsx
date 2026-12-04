@@ -1,6 +1,7 @@
 import { tDynamic } from '@/core/i18n/dynamic';
 import { Link } from '@/core/i18n/navigation';
 import { m } from '@/paraglide/messages.js';
+import { ToolLinks } from '@/components/tool-links';
 
 const KEYWORDS = [
   'tracedraw online',
@@ -24,7 +25,9 @@ export function SeoIntro() {
             </h2>
             <div className="text-muted-foreground mt-6 space-y-4 text-[15px] leading-7">
               {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                <p key={n}>{tDynamic(`landing.seo.p${n}`)}</p>
+                <p key={n}>
+                  <ToolLinks text={tDynamic(`landing.seo.p${n}`)} />
+                </p>
               ))}
             </div>
             <div className="mt-8">
@@ -47,7 +50,7 @@ export function SeoIntro() {
                   key={k}
                   className="text-muted-foreground border-border bg-card rounded-md border px-2.5 py-1 font-mono text-xs"
                 >
-                  {k}
+                  <ToolLinks text={k} />
                 </li>
               ))}
             </ul>

@@ -46,6 +46,20 @@ exports, permission codes, and behavior that changes for end users.
 
 ---
 
+## 2026-12-03: English startup for the online editor
+
+The embedded editor and its new-tab link now open `/editor-workspace`, which
+starts the editor in English. The matching JavaScript and WebAssembly files
+in `public/trace-editor/0.57.1-dev.ca8bd2d/` come from the
+[TraceDraw build at ca8bd2d](https://github.com/tracedraw/tracedraw/commit/ca8bd2d22b7f5fa62e971360a8ccc8f942726f2f).
+When updating the editor, replace both files together, gzip the WASM file,
+and update the runtime directory in `public/trace-editor/start.js`.
+
+Browser settings and unsaved recovery data for the old editor belong to its
+original origin. If you used it in its own tab, reopen the
+[previous editor](https://tracedraw.github.io/tracedraw/) to recover or
+export drawings kept there.
+
 ## 2026-11-14: SeeAPI credential settings and portable installer
 
 Admin → Settings → AI now includes SeeAPI (`seeapi_base_url`,

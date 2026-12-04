@@ -1,5 +1,6 @@
 import { tDynamic } from '@/core/i18n/dynamic';
 import { m } from '@/paraglide/messages.js';
+import { ToolLinks } from '@/components/tool-links';
 import {
   Accordion,
   AccordionContent,
@@ -35,7 +36,7 @@ export function FAQ() {
                 {tDynamic(`landing.faq.${key}.question`)}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">
-                {tDynamic(`landing.faq.${key}.answer`)}
+                <ToolLinks text={tDynamic(`landing.faq.${key}.answer`)} />
               </AccordionContent>
             </AccordionItem>
           ))}

@@ -25,8 +25,6 @@ export interface Tool {
   metaTitle: string;
   /** Meta description (also used for Open Graph). */
   metaDescription: string;
-  /** Comma-separated keywords for the page. */
-  keywords: string;
   /** H1 headline. */
   h1: string;
   /** Short intro paragraph under the H1. */
@@ -35,8 +33,8 @@ export interface Tool {
   category: 'edit' | 'view' | 'convert';
   steps: ToolStep[];
   faq: ToolFaq[];
-  /** Slugs of related tools shown in the "More tools" strip. */
-  related: string[];
+  /** Date the page content was last revised, used in the sitemap. */
+  lastModified: string;
 }
 
 export const TOOLS: Tool[] = [
@@ -46,8 +44,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'Vector Editor Online — Free SVG Editor | TraceDraw AI',
     metaDescription:
       'Free online vector graphics editor. Draw shapes, curves and text, edit paths and layers, and export SVG, PDF and PNG — right in your browser. No install, no sign-up.',
-    keywords:
-      'online vector editor, vector graphics editor, svg editor online, free vector editor, vector drawing tool',
     h1: 'Online Vector Editor',
     intro:
       'Create and edit true vector graphics from scratch in your browser. Draw rectangles, ellipses, polygons, curves and text, fine-tune every node, and export clean SVG, PDF or PNG — all without installing anything.',
@@ -91,7 +87,7 @@ export const TOOLS: Tool[] = [
           'No. The editor runs as WebAssembly in your browser — there is nothing to download or install.',
       },
     ],
-    related: ['cdr-viewer', 'cdr-editor', 'cdr-to-svg', 'cdr-to-png'],
+    lastModified: '2026-12-03',
   },
   {
     slug: 'cdr-viewer',
@@ -99,8 +95,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'CDR Viewer Online — Open CDR Files Free | TraceDraw AI',
     metaDescription:
       'View CorelDRAW (.cdr) files online without installing CorelDRAW. Open your file in the browser, preview every page and layer, then convert or continue editing.',
-    keywords:
-      'cdr viewer online, open cdr file online, view cdr files, coreldraw viewer, free cdr viewer',
     h1: 'CDR Viewer Online',
     intro:
       'Open and inspect CorelDRAW (.cdr) files without CorelDRAW. Upload your file, preview its pages, layers and objects in your browser, then move into the editor or convert it to SVG, PDF or PNG.',
@@ -144,7 +138,7 @@ export const TOOLS: Tool[] = [
           'Yes — export the opened design to SVG, PDF or PNG directly from the viewer.',
       },
     ],
-    related: ['cdr-editor', 'cdr-to-svg', 'cdr-to-pdf', 'vector-editor'],
+    lastModified: '2026-12-03',
   },
   {
     slug: 'cdr-editor',
@@ -152,8 +146,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'CDR Editor Online — Edit CDR Files Free | TraceDraw AI',
     metaDescription:
       'Edit CorelDRAW (.cdr) files online without CorelDRAW. Change text, colors, shapes and layers in your browser, then export SVG, PDF or PNG.',
-    keywords:
-      'cdr editor online, edit cdr file online, coreldraw alternative, edit cdr without coreldraw, free cdr editor',
     h1: 'CDR Editor Online',
     intro:
       'Open a .cdr file and edit it directly in your browser — no CorelDRAW license needed. Change text, colors, shapes, sizes and layers, then export the result as SVG, PDF or PNG.',
@@ -197,7 +189,7 @@ export const TOOLS: Tool[] = [
           'Yes — files are opened and edited locally in your browser and are never uploaded.',
       },
     ],
-    related: ['cdr-viewer', 'vector-editor', 'cdr-to-svg', 'cdr-to-pdf'],
+    lastModified: '2026-12-03',
   },
   {
     slug: 'cdr-to-svg',
@@ -205,8 +197,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'CDR to SVG Converter — Free Online | TraceDraw AI',
     metaDescription:
       'Convert CDR to SVG online, free. Turn CorelDRAW files into editable, scalable SVG vectors in your browser — no install, no upload to servers.',
-    keywords:
-      'cdr to svg, convert cdr to svg, cdr to svg converter, coreldraw to svg, cdr to svg online',
     h1: 'Convert CDR to SVG',
     intro:
       'Turn a CorelDRAW (.cdr) file into a clean, scalable SVG vector. Open your file in the browser and export it as SVG — the result is a true editable vector, ready for the web, further editing or any vector workflow.',
@@ -250,7 +240,7 @@ export const TOOLS: Tool[] = [
           'CDR format versions 1 through 27 are read. Most CorelDRAW files convert cleanly.',
       },
     ],
-    related: ['cdr-to-pdf', 'cdr-to-png', 'cdr-viewer', 'vector-editor'],
+    lastModified: '2026-12-03',
   },
   {
     slug: 'cdr-to-pdf',
@@ -258,8 +248,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'CDR to PDF Converter — Free Online | TraceDraw AI',
     metaDescription:
       'Convert CDR to PDF online, free. Turn CorelDRAW files into print-ready PDF documents in your browser — no install, no upload to servers.',
-    keywords:
-      'cdr to pdf, convert cdr to pdf, cdr to pdf converter, coreldraw to pdf, cdr to pdf online',
     h1: 'Convert CDR to PDF',
     intro:
       'Convert a CorelDRAW (.cdr) file to a print-ready PDF. Open your file in the browser and export it as PDF — ideal for sharing, reviewing and professional printing.',
@@ -303,7 +291,7 @@ export const TOOLS: Tool[] = [
           'CDR format versions 1 through 27 are read. Most CorelDRAW files convert cleanly.',
       },
     ],
-    related: ['cdr-to-svg', 'cdr-to-png', 'cdr-viewer', 'cdr-editor'],
+    lastModified: '2026-12-03',
   },
   {
     slug: 'cdr-to-png',
@@ -311,8 +299,6 @@ export const TOOLS: Tool[] = [
     metaTitle: 'CDR to PNG Converter — Free Online | TraceDraw AI',
     metaDescription:
       'Convert CDR to PNG online, free. Turn CorelDRAW files into high-resolution transparent PNG images in your browser — no install, no upload to servers.',
-    keywords:
-      'cdr to png, convert cdr to png, cdr to png converter, coreldraw to png, cdr to png online',
     h1: 'Convert CDR to PNG',
     intro:
       'Convert a CorelDRAW (.cdr) file to a high-resolution PNG image. Open your file in the browser and export it as PNG at any resolution — perfect for the web, social media and previews.',
@@ -356,11 +342,8 @@ export const TOOLS: Tool[] = [
           'No. Conversion happens locally in your browser — your files never leave your device.',
       },
     ],
-    related: ['cdr-to-svg', 'cdr-to-pdf', 'cdr-viewer', 'vector-editor'],
+    lastModified: '2026-12-03',
   },
 ];
 
 export const TOOLS_BY_SLUG = new Map(TOOLS.map((t) => [t.slug, t]));
-
-/** Canonical page paths — used by the sitemap and internal linking. */
-export const TOOL_PATHS = TOOLS.map((t) => `/${t.slug}`);

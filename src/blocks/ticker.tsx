@@ -1,5 +1,6 @@
 import { tDynamic } from '@/core/i18n/dynamic';
 import { m } from '@/paraglide/messages.js';
+import { ToolLinks } from '@/components/tool-links';
 
 const ITEMS = [1, 2, 3, 4, 5, 6, 7, 8];
 
@@ -19,7 +20,11 @@ export function Ticker() {
                 className="border-border bg-background text-foreground/80 flex items-center gap-2.5 rounded-md border px-4 py-1.5 font-mono text-[13px] whitespace-nowrap"
               >
                 <span className="text-primary">+</span>
-                {tDynamic(`landing.ticker.${n}`)}
+                {i < ITEMS.length ? (
+                  <ToolLinks text={tDynamic(`landing.ticker.${n}`)} />
+                ) : (
+                  tDynamic(`landing.ticker.${n}`)
+                )}
               </span>
             ))}
           </div>

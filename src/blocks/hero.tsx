@@ -59,6 +59,9 @@ export function Hero() {
 
         {/* The product — the editor, framed like a drafting table */}
         <div className="mx-auto mt-14 max-w-5xl sm:mt-20">
+          <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+            {m['editor.frame.intro']()}
+          </p>
           <TraceEditor />
         </div>
       </div>

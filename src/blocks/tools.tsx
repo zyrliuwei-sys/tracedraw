@@ -65,7 +65,9 @@ export function Tools() {
                     <ArrowUpRight className="text-muted-foreground size-4 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    {tDynamic(`landing.tools.${tool.slug}.description`)}
+                    {tDynamic(
+                      `landing.tools.${tool.slug.replaceAll('-', '_')}.description`
+                    )}
                   </p>
                 </div>
                 <span className="text-primary mt-auto font-mono text-xs">
